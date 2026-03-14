@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>30 años de Cris 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0c1a;--surface:#1a1530;--surface2:#221d3a;
+  --accent:#f72585;--accent2:#7209b7;--yellow:#ffd60a;
+  --green:#06d6a0;--red:#ef233c;--text:#f8f9fa;--muted:#a0a0b8;
+}
+html,body{width:100%;min-height:100%;font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;touch-action:manipulation}
+
+/* BG BLOBS */
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 20% 20%,rgba(247,37,133,0.15),transparent),radial-gradient(ellipse 50% 40% at 80% 80%,rgba(114,9,183,0.15),transparent);pointer-events:none;z-index:0}
+
+.wrap{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:24px 20px 60px}
+
+/* ── INTRO ── */
+#screen-intro{text-align:center;padding:40px 0}
+.confetti-header{font-size:56px;margin-bottom:16px;animation:bounce 1s ease-in-out infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.intro-title{font-family:'Fredoka One',cursive;font-size:clamp(32px,8vw,52px);line-height:1.1;margin-bottom:8px}
+.intro-title .pink{color:var(--accent)}
+.intro-title .yellow{color:var(--yellow)}
+.intro-sub{font-size:15px;color:var(--muted);margin-bottom:32px;line-height:1.6}
+.intro-rules{background:var(--surface);border-radius:16px;padding:20px;margin-bottom:32px;text-align:left}
+.rule{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.rule:last-child{margin-bottom:0}
+.rule-icon{font-size:18px;flex-shrink:0}
+.btn-start{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-family:'Fredoka One',cursive;font-size:24px;border:none;border-radius:50px;padding:16px 48px;cursor:pointer;box-shadow:0 8px 32px rgba(247,37,133,0.4);transition:transform .15s,box-shadow .15s;width:100%}
+.btn-start:active{transform:scale(.97);box-shadow:0 4px 16px rgba(247,37,133,0.3)}
+
+/* ── QUESTION SCREEN ── */
+#screen-question{display:none}
+.progress-bar{height:6px;background:var(--surface2);border-radius:3px;margin-bottom:24px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--yellow));border-radius:3px;transition:width .5s ease}
+.q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.q-num{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.q-score{font-family:'Fredoka One',cursive;font-size:18px;color:var(--yellow)}
+.q-emoji{font-size:52px;text-align:center;margin-bottom:16px}
+.q-text{font-family:'Fredoka One',cursive;font-size:clamp(20px,5vw,28px);text-align:center;line-height:1.3;margin-bottom:28px;color:var(--text)}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{background:var(--surface);border:2px solid var(--surface2);border-radius:14px;padding:14px 12px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;color:var(--text);cursor:pointer;transition:all .15s;text-align:center;line-height:1.3}
+.opt-btn:hover{border-color:var(--accent);background:rgba(247,37,133,0.08)}
+.opt-btn:active{transform:scale(.97)}
+.opt-btn.correct{background:rgba(6,214,160,0.15);border-color:var(--green);color:var(--green)}
+.opt-btn.wrong{background:rgba(239,35,60,0.12);border-color:var(--red);color:var(--red)}
+.opt-btn.reveal{background:rgba(6,214,160,0.08);border-color:var(--green);color:var(--green)}
+.opt-btn:disabled{cursor:default}
+
+/* FEEDBACK */
+.feedback{text-align:center;margin-top:20px;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.feedback-emoji{font-size:40px}
+.feedback-text{font-family:'Fredoka One',cursive;font-size:20px}
+.feedback-sub{font-size:13px;color:var(--muted);max-width:320px;line-height:1.5}
+.btn-next{background:var(--yellow);color:#0f0c1a;font-family:'Fredoka One',cursive;font-size:20px;border:none;border-radius:50px;padding:12px 36px;cursor:pointer;margin-top:16px;display:none;transition:transform .15s}
+.btn-next:active{transform:scale(.97)}
+
+/* ── RESULTS ── */
+#screen-results{display:none;text-align:center;padding:20px 0}
+.results-emoji{font-size:64px;margin-bottom:12px}
+.results-title{font-family:'Fredoka One',cursive;font-size:clamp(28px,7vw,42px);margin-bottom:8px}
+.score-display{font-family:'Fredoka One',cursive;font-size:clamp(48px,12vw,72px);color:var(--yellow);margin:16px 0}
+.score-sub{font-size:15px;color:var(--muted);margin-bottom:28px}
+.ranking{background:var(--surface);border-radius:16px;padding:20px;margin-bottom:24px;text-align:left}
+.rank-title{font-family:'Fredoka One',cursive;font-size:18px;margin-bottom:14px;text-align:center}
+.rank-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--surface2);font-size:14px}
+.rank-item:last-child{border-bottom:none}
+.rank-pos{font-family:'Fredoka One',cursive;font-size:20px;width:32px;text-align:center}
+.rank-name{flex:1;font-weight:800}
+.rank-pts{font-family:'Fredoka One',cursive;font-size:16px;color:var(--yellow)}
+.btn-restart{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-family:'Fredoka One',cursive;font-size:22px;border:none;border-radius:50px;padding:14px 40px;cursor:pointer;width:100%;margin-bottom:12px}
+.btn-share{background:var(--surface2);color:var(--text);font-family:'Fredoka One',cursive;font-size:18px;border:2px solid var(--surface2);border-radius:50px;padding:12px 36px;cursor:pointer;width:100%}
+
+/* NAME INPUT */
+.name-input-wrap{margin-bottom:28px}
+.name-input-label{font-size:14px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.name-input{width:100%;padding:14px 18px;border-radius:12px;border:2px solid var(--surface2);background:var(--surface);color:var(--text);font-family:'Nunito',sans-serif;font-size:18px;font-weight:800;text-align:center;outline:none;transition:border-color .2s}
+.name-input:focus{border-color:var(--accent)}
+
+/* TIMER */
+.timer-ring{position:relative;width:52px;height:52px;margin:0 auto 8px}
+.timer-svg{transform:rotate(-90deg)}
+.timer-circle{transition:stroke-dashoffset .9s linear;stroke-linecap:round}
+.timer-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Fredoka One',cursive;font-size:18px;color:var(--yellow)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--surface2);border:1px solid var(--surface2);border-radius:50px;padding:10px 24px;font-size:14px;font-weight:700;transition:transform .3s;z-index:100;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@keyframes pop{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .3s ease both}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- INTRO -->
+<div id="screen-intro">
+  <div class="confetti-header">🎉</div>
+  <div class="intro-title">
+    <span class="yellow">30 años</span><br>
+    de <span class="pink">Cris</span>
+  </div>
+  <p class="intro-sub">¿Cuánto saben del grupo? 8 preguntas, anécdotas reales, pura nostalgia 🔥</p>
+
+  <div class="name-input-wrap">
+    <div class="name-input-label">¿Cómo te llamás?</div>
+    <input class="name-input" id="player-name" type="text" placeholder="Tu nombre" maxlength="20">
+  </div>
+
+  <div class="intro-rules">
+    <div class="rule"><span class="rule-icon">⏱️</span><span>Tenés <strong>15 segundos</strong> por pregunta — más rápido = más puntos</span></div>
+    <div class="rule"><span class="rule-icon">🎯</span><span>Algunas preguntas tienen <strong>más de una respuesta correcta</strong> — elegí bien</span></div>
+    <div class="rule"><span class="rule-icon">🏆</span><span>Al final se muestra el <strong>ranking del grupo</strong> con todos los puntajes</span></div>
+    <div class="rule"><span class="rule-icon">📱</span><span>Cada uno juega <strong>desde su celu</strong> — compartí el link por WhatsApp</span></div>
+  </div>
+
+  <button class="btn-start" onclick="startGame()">¡A jugar! 🎉</button>
+</div>
+
+<!-- QUESTION -->
+<div id="screen-question">
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  <div class="q-header">
+    <div class="q-num" id="q-num">Pregunta 1 de 8</div>
+    <div class="q-score">⭐ <span id="score-display">0</span></div>
+  </div>
+
+  <div class="timer-ring">
+    <svg class="timer-svg" width="52" height="52" viewBox="0 0 52 52">
+      <circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4"/>
+      <circle id="timer-circle" class="timer-circle" cx="26" cy="26" r="22" fill="none" stroke="#ffd60a" stroke-width="4" stroke-dasharray="138.2" stroke-dashoffset="0"/>
+    </svg>
+    <div class="timer-num" id="timer-num">15</div>
+  </div>
+
+  <div class="q-emoji" id="q-emoji">🎉</div>
+  <div class="q-text" id="q-text">Pregunta...</div>
+
+  <div class="options" id="options-grid"></div>
+
+  <div class="feedback" id="feedback" style="display:none">
+    <div class="feedback-emoji" id="fb-emoji"></div>
+    <div class="feedback-text" id="fb-text"></div>
+    <div class="feedback-sub" id="fb-sub"></div>
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">Siguiente ➡️</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="screen-results">
+  <div class="results-emoji" id="res-emoji">🏆</div>
+  <div class="results-title" id="res-title">¡Sos un crack!</div>
+  <div class="score-display" id="res-score">0</div>
+  <div class="score-sub" id="res-sub">puntos de 800 posibles</div>
+
+  <div class="ranking" id="ranking-section" style="display:none">
+    <div class="rank-title">🏆 Ranking del grupo</div>
+    <div id="ranking-list"></div>
+  </div>
+
+  <button class="btn-restart" onclick="location.reload()">¡Jugar de nuevo! 🔄</button>
+  <button class="btn-share" onclick="shareScore()">Compartir puntaje 📤</button>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const QUESTIONS = [
+  {
+    emoji: '🚽',
+    text: '¿Quién hizo pis en la puerta de una joda y arruinó un cumpleaños?',
+    options: ['Santi','Nash','Gonza','Cobe'],
+    correct: ['Nash'],
+    multi: false,
+    fact: 'Nash dejó su firma en la puerta... literalmente 💧'
+  },
+  {
+    emoji: '🚔',
+    text: '¿A quién casi meten preso en San Bernardo?',
+    options: ['Cabe y Nash','Tute y Pato','Nico y Mati','Kevsho y Chicho'],
+    correct: ['Cabe y Nash'],
+    multi: false,
+    fact: 'San Bernardo no los olvidó... y ellos tampoco 😅'
+  },
+  {
+    emoji: '🏪',
+    text: '¿Quiénes tenían el mítico showroom?',
+    options: ['Pato, Tute y Nash','Santi, Gonza y Cobe','Nico, Mati y Cabe','Kevsho, Chicho y Cris'],
+    correct: ['Pato, Tute y Nash'],
+    multi: false,
+    fact: 'El showroom más famoso del grupo. Alta empresa 💼'
+  },
+  {
+    emoji: '⚽',
+    text: '¿Quiénes fueron jugadores profesionales?',
+    options: ['Kevin y Cris','Santi y Gonza','Pato y Nico','Tute y Mati'],
+    correct: ['Kevin y Cris'],
+    multi: false,
+    fact: '¡Dos cracks del grupo que llegaron al profesionalismo! ⚽🔥'
+  },
+  {
+    emoji: '🇧🇷',
+    text: '¿Quién dijo la mítica frase "un poquinho mais"?',
+    options: ['Nash','Tute','Cabe','Gonza'],
+    correct: ['Cabe'],
+    multi: false,
+    fact: '"Un poquinho mais" — una frase que quedó en la historia del grupo para siempre 🗣️'
+  },
+  {
+    emoji: '🏆',
+    text: '¿Quién es el especialista en construir trofeos del grupo?',
+    options: ['Santi','Mati','Cris','Chicho'],
+    correct: ['Cris'],
+    multi: false,
+    fact: '¡El cumpleañero construye los trofeos! Artesano del reconocimiento 🥇'
+  },
+  {
+    emoji: '🍺',
+    text: '¿Quién se quedó encerrado solo en un bar?',
+    options: ['Kevsho','Pato','Nash','Cris'],
+    correct: ['Cris'],
+    multi: false,
+    fact: 'Cris: encerrado, solo, en un bar. La historia completa se cuenta mejor en persona 😂'
+  },
+  {
+    emoji: '🦁',
+    text: '¿Quién del grupo tuvo rastas?',
+    options: ['Gonza','Kevin','Cobe','Chicho'],
+    correct: ['Kevin'],
+    multi: false,
+    fact: 'Kevin con rastas — una época dorada de la historia del grupo 🦁'
+  }
+];
+
+// Shuffle helper
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-.5); }
+
+// Storage key
+const STORAGE_KEY = 'cris30_scores';
+
+let playerName = '';
+let currentQ = 0;
+let score = 0;
+let answered = false;
+let timerInterval = null;
+let timeLeft = 15;
+let questions = [];
+
+function startGame(){
+  playerName = document.getElementById('player-name').value.trim() || 'Anónimo';
+  questions = shuffle(QUESTIONS);
+  document.getElementById('screen-intro').style.display = 'none';
+  document.getElementById('screen-question').style.display = 'block';
+  showQuestion();
+}
+
+function showQuestion(){
+  answered = false;
+  const q = questions[currentQ];
+  document.getElementById('q-num').textContent = `Pregunta ${currentQ+1} de ${questions.length}`;
+  document.getElementById('score-display').textContent = score;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('prog-fill').style.width = (currentQ/questions.length*100)+'%';
+  document.getElementById('feedback').style.display = 'none';
+  document.getElementById('btn-next').style.display = 'none';
+
+  // Options
+  const grid = document.getElementById('options-grid');
+  const opts = shuffle(q.options);
+  grid.innerHTML = opts.map(o=>
+    `<button class="opt-btn pop" onclick="selectAnswer('${o}')">${o}</button>`
+  ).join('');
+
+  startTimer();
+}
+
+function startTimer(){
+  timeLeft = 15;
+  clearInterval(timerInterval);
+  updateTimerUI();
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    updateTimerUI();
+    if(timeLeft<=0){ clearInterval(timerInterval); timeOut(); }
+  },1000);
+}
+
+function updateTimerUI(){
+  const circle = document.getElementById('timer-circle');
+  const num = document.getElementById('timer-num');
+  const pct = timeLeft/15;
+  const dashoffset = 138.2*(1-pct);
+  circle.style.strokeDashoffset = dashoffset;
+  circle.style.stroke = timeLeft>7?'#ffd60a':timeLeft>4?'#f77f00':'#ef233c';
+  num.textContent = timeLeft;
+  num.style.color = timeLeft>7?'#ffd60a':timeLeft>4?'#f77f00':'#ef233c';
+}
+
+function timeOut(){
+  if(answered) return;
+  answered = true;
+  disableOptions();
+  revealCorrect();
+  showFeedback(false, '⏰', '¡Se acabó el tiempo!', `La respuesta era: ${questions[currentQ].correct.join(' y ')}`);
+}
+
+function selectAnswer(opt){
+  if(answered) return;
+  answered = true;
+  clearInterval(timerInterval);
+
+  const q = questions[currentQ];
+  const isCorrect = q.correct.includes(opt);
+  const pts = isCorrect ? Math.max(100, Math.round(timeLeft/15*500)) : 0;
+  if(isCorrect) score += pts;
+
+  document.getElementById('score-display').textContent = score;
+  disableOptions();
+
+  // Color buttons
+  document.querySelectorAll('.opt-btn').forEach(btn=>{
+    if(q.correct.includes(btn.textContent)){
+      btn.classList.add('reveal');
+    } else if(btn.textContent === opt && !isCorrect){
+      btn.classList.add('wrong');
+    }
+  });
+
+  if(isCorrect){
+    showFeedback(true, '🎉', `+${pts} puntos!`, q.fact);
+  } else {
+    showFeedback(false, '😬', '¡Mala!', q.fact);
+  }
+}
+
+function disableOptions(){
+  document.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+}
+
+function revealCorrect(){
+  const q = questions[currentQ];
+  document.querySelectorAll('.opt-btn').forEach(btn=>{
+    if(q.correct.includes(btn.textContent)) btn.classList.add('reveal');
+  });
+}
+
+function showFeedback(correct, emoji, text, sub){
+  const fb = document.getElementById('feedback');
+  fb.style.display='flex';
+  document.getElementById('fb-emoji').textContent = emoji;
+  document.getElementById('fb-text').textContent = text;
+  document.getElementById('fb-sub').textContent = sub;
+  document.getElementById('btn-next').style.display = 'inline-block';
+  document.getElementById('btn-next').textContent =
+    currentQ < questions.length-1 ? 'Siguiente ➡️' : '¡Ver resultados! 🏆';
+}
+
+function nextQuestion(){
+  currentQ++;
+  if(currentQ >= questions.length){
+    showResults();
+  } else {
+    showQuestion();
+  }
+}
+
+function showResults(){
+  document.getElementById('screen-question').style.display='none';
+  document.getElementById('screen-results').style.display='block';
+
+  const pct = score/(questions.length*500);
+  let emoji, title;
+  if(pct>=0.8){ emoji='🏆'; title='¡Sos un crack del grupo!'; }
+  else if(pct>=0.6){ emoji='🔥'; title='¡Muy bien, sabés todo!'; }
+  else if(pct>=0.4){ emoji='😅'; title='Más o menos... algo sabés'; }
+  else { emoji='💀'; title='¿Seguro que sos del grupo?'; }
+
+  document.getElementById('res-emoji').textContent = emoji;
+  document.getElementById('res-title').textContent = title;
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('res-sub').textContent = `puntos de ${questions.length*500} posibles`;
+
+  // Save score
+  saveScore();
+  loadRanking();
+}
+
+function saveScore(){
+  try{
+    const scores = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+    // Remove previous score from same player
+    const filtered = scores.filter(s=>s.name!==playerName);
+    filtered.push({name:playerName, score, ts:Date.now()});
+    filtered.sort((a,b)=>b.score-a.score);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered.slice(0,20)));
+  }catch(e){}
+}
+
+function loadRanking(){
+  try{
+    const scores = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+    if(scores.length===0) return;
+    document.getElementById('ranking-section').style.display='block';
+    const medals = ['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];
+    document.getElementById('ranking-list').innerHTML = scores.slice(0,10).map((s,i)=>
+      `<div class="rank-item">
+        <div class="rank-pos">${medals[i]||'·'}</div>
+        <div class="rank-name">${s.name}${s.name===playerName?' 👈':''}</div>
+        <div class="rank-pts">${s.score} pts</div>
+      </div>`
+    ).join('');
+  }catch(e){}
+}
+
+function shareScore(){
+  const text = `🎉 Jugué el trivia de los 30 de Cris y saqué ${score} puntos! ¿Podés superarme? 🏆`;
+  if(navigator.share){
+    navigator.share({title:'30 años de Cris 🎉', text});
+  } else {
+    navigator.clipboard.writeText(text).then(()=>showToast('¡Copiado al portapapeles! 📋'));
+  }
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// Enter to start
+document.getElementById('player-name').addEventListener('keydown',e=>{
+  if(e.key==='Enter') startGame();
+});
+</script>
+</body>
+</html>
